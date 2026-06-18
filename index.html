@@ -9,7 +9,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght=400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Font Awesome CDN para iconos hermosos y llamativos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -141,18 +141,6 @@
             transform: scale(1.3) !important;
         }
 
-        /* Efecto Splash al exprimir limón */
-        @keyframes lemonSplash {
-            0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(3.5); opacity: 0; filter: blur(2px); }
-        }
-        .splash-effect {
-            position: absolute;
-            animation: lemonSplash 0.5s ease-out forwards;
-            pointer-events: none;
-            z-index: 30;
-        }
-
         /* --- ANIMACIONES 3D PARA LAS ESTRELLAS RETRO --- */
         @keyframes spin3D-left {
             0% {
@@ -203,7 +191,7 @@
                 src="Where do you want to go_ far, far away_...🌱.jpg" 
                 alt="Fondo Colinas" 
                 class="w-full h-full object-cover"
-                onerror="this.style.display='none'; this.parentElement.style.backgroundImage='linear-gradient(135deg, #a0c4ff, #e2eafc)';"
+                onerror="this.style.display='none'; if(this.parentElement) { this.parentElement.style.backgroundImage='linear-gradient(135deg, #a0c4ff, #e2eafc)'; }"
             />
         </div>
 
@@ -289,7 +277,7 @@
                 <div class="w-24 h-1 bg-white/60 mx-auto mt-4 rounded-full"></div>
             </div>
 
-            <!-- TARJETA PRINCIPAL: QUIÉN SOY -->
+            <!-- TARJETA PRINCIPAL: QUIÊN SOY -->
             <div class="glass-card rounded-3xl p-8 md:p-10 text-white flex flex-col md:flex-row gap-8 items-center transition-all duration-300 hover:scale-[1.01] hover:border-white/40">
                 
                 <!-- CONTENEDOR DE FOTO DE PERFIL CON DIFUMINADO -->
@@ -834,7 +822,7 @@
                 src="Logo Para Marca de Ropa Moderno Blanco y Negro 8.39.44 a. m..png" 
                 alt="Fondo Luizabeth's Studios" 
                 class="w-full h-full object-contain opacity-[0.20] scale-95"
-                onerror="this.style.display='none'; this.parentElement.style.backgroundImage='linear-gradient(135deg, #faf6eb, #f4efe2)';"
+                onerror="this.style.display='none'; if(this.parentElement) { this.parentElement.style.backgroundImage='linear-gradient(135deg, #faf6eb, #f4efe2)'; }"
             />
         </div>
 
@@ -925,12 +913,188 @@
 
             <!-- BOTÓN DESTACADO TRANSPARENTE PARA VISITAR LA OTRA WEB DEL PROYECTO DE VIDA -->
             <div class="w-full flex justify-center mt-6">
-                <a href="https://programmersforeveryone11-blip.github.io/proyecto-de-vida/" target="_blank" 
+                <a href="blog/index.html" target="_blank" 
                    id="visit-other-web-btn"
                    class="flex items-center justify-center gap-3 px-8 py-5 rounded-full border-2 border-white/60 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-950 font-black text-lg md:text-xl transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg backdrop-blur-md">
                     <i class="fa-solid fa-globe"></i>
                     <span>Visita mi otra web y descubre más a fondo</span>
                 </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- NUEVA SECCIÓN 9: REFLEXIONES DE MI CAMINO (Secuencial - Tarjetas con desvanecimiento una tras otra) -->
+    <section id="reflexiones-section" class="relative w-full min-h-screen flex flex-col items-center justify-start py-24 px-6 z-10 overflow-hidden bg-[#faf6eb]">
+        
+        <div class="relative z-30 w-full max-w-4xl flex flex-col items-center gap-8 text-center select-none">
+            
+            <!-- Título Principal de la Sección -->
+            <div class="flex flex-col items-center gap-2">
+                <h2 id="reflexiones-title" class="font-kage text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-slate-900 drop-shadow-sm tracking-tight leading-none uppercase">
+                    Reflexiones de mi camino
+                </h2>
+                <p id="reflexiones-subtitle" class="text-slate-500 text-xs sm:text-sm md:text-base font-semibold tracking-wider max-w-xl mt-2 uppercase">
+                    Pequeños fragmentos visuales e ideas que guían mi proyecto de vida ✨
+                </p>
+                <div class="w-32 h-1.5 bg-slate-950 mt-4 rounded-full"></div>
+            </div>
+
+            <!-- CONTENEDOR PRINCIPAL DEL REPRODUCTOR SECUENCIAL -->
+            <div class="relative w-full h-[500px] sm:h-[580px] bg-white/20 backdrop-blur-md rounded-[40px] p-4 border-2 border-white/50 shadow-2xl overflow-hidden mt-6 flex items-center justify-center group">
+                
+                <!-- BOTÓN ANTERIOR (Izquierda) -->
+                <button onclick="prevSlide()" class="absolute left-4 sm:left-6 z-40 bg-white/50 hover:bg-white/80 text-slate-900 w-12 h-12 rounded-full flex items-center justify-center border border-white/60 shadow-md backdrop-blur-md transition-all active:scale-95">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+
+                <!-- BOTÓN SIGUIENTE (Derecha) -->
+                <button onclick="nextSlide()" class="absolute right-4 sm:right-6 z-40 bg-white/50 hover:bg-white/80 text-slate-900 w-12 h-12 rounded-full flex items-center justify-center border border-white/60 shadow-md backdrop-blur-md transition-all active:scale-95">
+                    <i class="fa-solid fa-chevron-right text-lg"></i>
+                </button>
+
+                <!-- BOTÓN PAUSAR / JUGAR AUTO-PLAY (Esquina superior derecha) -->
+                <button onclick="toggleAutoPlay()" id="autoplay-toggle-btn" class="absolute top-6 right-6 z-40 bg-white/40 hover:bg-white/75 text-slate-900 px-4 py-2 rounded-full flex items-center gap-2 border border-white/60 text-xs font-bold backdrop-blur-md transition-all shadow-sm">
+                    <i id="autoplay-icon" class="fa-solid fa-pause"></i>
+                    <span id="autoplay-text">Auto</span>
+                </button>
+
+                <!-- DIAPOSITIVA 1: Imagen 1 (Aesthetic Italia) - SIN LETRAS -->
+                <div class="reflection-slide absolute inset-0 w-full h-full opacity-100 transition-opacity duration-1000 ease-in-out pointer-events-auto flex flex-col justify-center items-center p-8 sm:p-12 text-center">
+                    <img 
+                        src="tags.jpg" 
+                        alt="Aesthetic Italia" 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        onerror="this.style.display='none'; if(this.parentElement) { this.parentElement.style.backgroundImage='linear-gradient(135deg, #fcd34d, #f59e0b)'; }"
+                    />
+                    <div class="absolute inset-0 bg-black/20"></div>
+                </div>
+
+                <!-- DIAPOSITIVA 2: Imagen 2 (Árbol con estrellas) - CENTRADO -->
+                <div class="reflection-slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out pointer-events-none flex flex-col justify-center items-center p-8 sm:p-12 text-center">
+                    <img 
+                        src="866450415821234899.jpg" 
+                        alt="Árbol con estrellas" 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        onerror="this.style.display='none'; if(this.parentElement) { this.parentElement.style.backgroundImage='linear-gradient(135deg, #fcd34d, #f59e0b)'; }"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10"></div>
+                    <div class="relative z-10 flex flex-col items-center max-w-2xl px-4">
+                        <span class="text-xs font-bold text-yellow-300 uppercase tracking-widest mb-2 block">Inspiración</span>
+                        <p id="quote-1" class="font-kage text-2xl sm:text-3xl md:text-4xl text-white font-extrabold leading-snug drop-shadow-md">
+                            La edad no es ningún límite
+                        </p>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 3: IMAGEN 3 (Beetle Blanco) - CENTRADO -->
+                <div class="reflection-slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out pointer-events-none flex flex-col justify-center items-center p-8 sm:p-12 text-center">
+                    <img 
+                        src="1121888957211653506.jpg" 
+                        alt="Escarabajo Blanco en la Calle" 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        onerror="this.style.display='none'; if(this.parentElement) { this.parentElement.style.backgroundImage='linear-gradient(135deg, #a5f3fc, #06b6d4)'; }"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10"></div>
+                    <div class="relative z-10 flex flex-col items-center max-w-2xl px-4">
+                        <span class="text-xs font-bold text-cyan-300 uppercase tracking-widest mb-2 block">Trayectoria</span>
+                        <p id="quote-2" class="font-kage text-2xl sm:text-3xl md:text-4xl text-white font-extrabold leading-snug drop-shadow-md">
+                            Sigue tu camino lento, a paso de tortuga, tu vida ira al maximo
+                        </p>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 4: IMAGEN 4 (Arcos con Jardín) - CENTRADO -->
+                <div class="reflection-slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out pointer-events-none flex flex-col justify-center items-center p-8 sm:p-12 text-center">
+                    <img 
+                        src="690035974178033493.jpg" 
+                        alt="Jardín entre Arcos" 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        onerror="this.style.display='none'; if(this.parentElement) { this.parentElement.style.backgroundImage='linear-gradient(135deg, #fbcfe8, #ec4899)'; }"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/15"></div>
+                    <div class="relative z-10 flex flex-col items-center max-w-2xl px-4">
+                        <span class="text-xs font-bold text-pink-300 uppercase tracking-widest mb-2 block">Cuidado Propio</span>
+                        <p id="quote-3" class="font-kage text-2xl sm:text-3xl md:text-4xl text-white font-extrabold leading-snug drop-shadow-md">
+                            Hay que ser dulces con uno mismo
+                        </p>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 5: IMAGEN 5 (Dos Veleros en el Mar) - CENTRADO -->
+                <div class="reflection-slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out pointer-events-none flex flex-col justify-center items-center p-8 sm:p-12 text-center">
+                    <img 
+                        src="gsdbgbch.png" 
+                        alt="Veleros en el Mar" 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        onerror="this.style.display='none'; if(this.parentElement) { this.parentElement.style.backgroundImage='linear-gradient(135deg, #93c5fd, #3b82f6)'; }"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10"></div>
+                    <div class="relative z-10 flex flex-col items-center max-w-2xl px-4">
+                        <span class="text-xs font-bold text-blue-300 uppercase tracking-widest mb-2 block">Naturaleza</span>
+                        <p id="quote-4" class="font-kage text-2xl sm:text-3xl md:text-4xl text-white font-extrabold leading-snug drop-shadow-md">
+                            El mar no tiene prisa, pero siempre llega
+                        </p>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 6: IMAGEN 6 (Tomate con fondo verde) - CENTRADO -->
+                <div class="reflection-slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out pointer-events-none flex flex-col justify-center items-center p-8 sm:p-12 text-center">
+                    <img 
+                        src="🍅.jpg" 
+                        alt="Tomate con fondo verde" 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        onerror="this.style.display='none'; if(this.parentElement) { this.parentElement.style.backgroundImage='linear-gradient(135deg, #fca5a5, #ef4444)'; }"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10"></div>
+                    <div class="relative z-10 flex flex-col items-center max-w-2xl px-4">
+                        <span class="text-xs font-bold text-red-400 uppercase tracking-widest mb-2 block">Lección</span>
+                        <p id="quote-5" class="font-kage text-2xl sm:text-3xl md:text-4xl text-white font-extrabold leading-snug drop-shadow-md">
+                            la gente que se escuza con la vergunza simplemente no tiene ganas 
+                        </p>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 7: IMAGEN 7 (Mar desde los arcos) - CENTRADO -->
+                <div class="reflection-slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out pointer-events-none flex flex-col justify-center items-center p-8 sm:p-12 text-center">
+                    <img 
+                        src="hxnchdsuyvf.png" 
+                        alt="Mar desde arcos de piedra" 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        onerror="this.style.display='none'; if(this.parentElement) { this.parentElement.style.backgroundImage='linear-gradient(135deg, #c084fc, #8b5cf6)'; }"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10"></div>
+                    <div class="relative z-10 flex flex-col items-center max-w-2xl px-4">
+                        <span class="text-xs font-bold text-purple-300 uppercase tracking-widest mb-2 block">Cierre I</span>
+                        <p id="quote-6" class="font-kage text-2xl sm:text-3xl md:text-4xl text-white font-extrabold leading-snug drop-shadow-md">
+                            El horizonte nos recuerda que siempre hay un nuevo mañana esperando por nosotros
+                        </p>
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 8: IMAGEN 8 (Césped de Cierre) - CENTRADO -->
+                <div class="reflection-slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out pointer-events-none flex flex-col justify-center items-center p-8 sm:p-12 text-center">
+                    <img 
+                        src="1477812373996410.jpg" 
+                        alt="Césped y campo" 
+                        class="absolute inset-0 w-full h-full object-cover"
+                        onerror="this.style.display='none'; if(this.parentElement) { this.parentElement.style.backgroundImage='linear-gradient(135deg, #86efac, #22c55e)'; }"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/20"></div>
+                    <div class="relative z-10 flex flex-col items-center max-w-2xl px-4">
+                        <span class="text-xs font-bold text-yellow-300 uppercase tracking-widest mb-2 block">Reflexión Final</span>
+                        <p id="quote-7" class="font-kage text-2xl sm:text-3xl md:text-4xl text-white font-extrabold leading-relaxed drop-shadow-lg">
+                            "Cultiva con paciencia cada uno de tus sueños, pues florecerán en el momento perfecto de tu vida"
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- INDICADORES (Bolitas de Navegación) -->
+            <div id="slide-indicators" class="flex gap-3 justify-center items-center mt-2">
+                <!-- Se enlazarán dinámicamente mediante JavaScript -->
             </div>
 
         </div>
@@ -1000,7 +1164,16 @@
                 serviceSchool: "Trabajos escolares",
                 brandContactTitle: "Contacto & Redes",
                 brandContactSubtitle: "¡Escríbeme para dar vida a tus proyectos!",
-                visitOtherWebBtn: "Visita mi otra web y descubre más a fondo"
+                visitOtherWebBtn: "Visita mi otra web y descubre más a fondo",
+                reflexionesTitle: "Reflexiones de mi camino",
+                reflexionesSubtitle: "Pequeños fragmentos visuales e ideas que guían mi proyecto de vida ✨",
+                quote1: "La edad no es ningún límite",
+                quote2: "Sigue tu camino lento, a paso de tortuga, la vida es una y hay que vivirla al máximo",
+                quote3: "Hay que ser dulces con uno mismo",
+                quote4: "El mar azul no puede ser más bello",
+                quote5: "Cómete al mundo de un bocado y te ahogarás",
+                quote6: "El horizonte nos recuerda que siempre hay un nuevo mañana esperando por nosotros",
+                quote7: "\"Cultiva con paciencia cada uno de tus sueños, pues florecerán en el momento perfecto de tu vida\""
             },
             en: {
                 who: "Who I am",
@@ -1059,13 +1232,22 @@
                 serviceSchool: "School projects",
                 brandContactTitle: "Contact & Networks",
                 brandContactSubtitle: "Write to me to bring your projects to life!",
-                visitOtherWebBtn: "Visit my other website and discover more"
+                visitOtherWebBtn: "Visit my other website and discover more",
+                reflexionesTitle: "Reflections on my path",
+                reflexionesSubtitle: "Small visual fragments and ideas that guide my life project ✨",
+                quote1: "Age is no limit at all",
+                quote2: "Go your path slowly, at a turtle's pace; life is one and you must live it to the fullest",
+                quote3: "We must be gentle with ourselves",
+                quote4: "The blue sea couldn't be more beautiful",
+                quote5: "Eat the world in one bite and you will drown",
+                quote6: "The horizon reminds us that there is always a new tomorrow waiting for us",
+                quote7: "\"Cultivate each of your dreams with patience, for they will bloom at the perfect moment of your life\""
             },
             it: {
                 who: "Chi sono",
                 goals: "Obiettivi",
                 welcome: "Benvenuto!",
-                project: "al mio progetto di vida",
+                project: "al mio progetto de vida",
                 identidadTitle: "Identità",
                 whoTitle: "Chi Sono",
                 whoDesc: "Ciao, mi chiamo Luizabeth Contreras, studentessa del terzo anno. La mia passione per la creazione mi ha portato a costruire questo sito per mostrare le mie capacità e ciò que vorrei essere da adulta.",
@@ -1106,14 +1288,23 @@
                 futuroTrabajoTitle: "Il mio lavoro futuro",
                 futuroTrabajoDesc: "In futuro mi vedo a lavorare in molte cose. Mi piacerebbe lavorare como avvocato commerciale dalla comodità di casa mia, essendo anche un Ingegnere Agronomo nella mia fattoria, esportando bestiame, mais, formaggi e carne, e vivendo prosperamente nella natura.",
                 likesTitle: "I miei gusti",
-                likesSubtitle: "Queste sono le cose che preferisco fare nella mia vita quotidiana e che fanno parte di chi sono:",
+                likesSubtitle: "Queste sono le cose che preferisco fare nella mia vita quotidiana e que fanno parte di chi sono:",
                 gusto1Title: "Campagna e Cavalli",
                 gusto1Desc: "La mia passione è andare a cavallo, godermi la natura e la vita all'aria aperta in campagna. È il mio posto felice assoluto!",
                 gusto2Title: "Sviluppo Web",
                 gusto2Desc: "Creare siti web con Luizabeth's Studios è divertentissimo. Amo dare vita a idee creative con il codice.",
                 gusto3Title: "Imparare le Lingue",
-                gusto3Desc: "Mi piace aprire la mente a nuove culture studiando l'inglese e l'italiano. Ogni lingua è una nuova avventura!",
-                visitOtherWebBtn: "Visita il mio altro sito e scopri di più"
+                gusto3Desc: "Mi piace aprire la mente a nuove culture studiando l'inglese e l'italiano. Ogni lingua è una nueva avventura!",
+                visitOtherWebBtn: "Visita il mio altro sito e scopri di più",
+                reflexionesTitle: "Riflessioni sul mio percorso",
+                reflexionesSubtitle: "Piccoli frammenti visivi e idee che guidano il mio progetto di vida ✨",
+                quote1: "L'età non è affatto un limite",
+                quote2: "Segui il tuo cammino lentamente, a passo di tartaruga; la vita è una sola e va vissuta al massimo",
+                quote3: "Dobbiamo essere gentili con noi stessi",
+                quote4: "Il mare blu non potrebbe essere più bello",
+                quote5: "Mangia il mondo in un boccone e ti soffocherai",
+                quote6: "L'orizzonte ci ricorda che c'è sempre un nuovo domani che ci aspetta",
+                quote7: "\"Coltiva ciascuno dei tuoi sogni con pazienza, poiché fioriranno nel momento perfetto della tua vita\""
             }
         };
 
@@ -1197,6 +1388,17 @@
         const serviceSchool = document.getElementById('service-school');
         const brandContactTitle = document.getElementById('brand-contact-title');
         const brandContactSubtitle = document.getElementById('brand-contact-subtitle');
+
+        // Elementos de la Nueva Sección de Reflexiones
+        const reflexionesTitle = document.getElementById('reflexiones-title');
+        const reflexionesSubtitle = document.getElementById('reflexiones-subtitle');
+        const quote1 = document.getElementById('quote-1');
+        const quote2 = document.getElementById('quote-2');
+        const quote3 = document.getElementById('quote-3');
+        const quote4 = document.getElementById('quote-4');
+        const quote5 = document.getElementById('quote-5');
+        const quote6 = document.getElementById('quote-6');
+        const quote7 = document.getElementById('quote-7');
 
         // Botón Visitar Otra Web
         const visitOtherWebBtn = document.getElementById('visit-other-web-btn');
@@ -1310,6 +1512,17 @@
             brandContactTitle.textContent = data.brandContactTitle;
             brandContactSubtitle.textContent = data.brandContactSubtitle;
 
+            // Actualizar contenido de la Nueva Sección de Reflexiones
+            if (reflexionesTitle) reflexionesTitle.textContent = data.reflexionesTitle;
+            if (reflexionesSubtitle) reflexionesSubtitle.textContent = data.reflexionesSubtitle;
+            if (quote1) quote1.textContent = data.quote1;
+            if (quote2) quote2.textContent = data.quote2;
+            if (quote3) quote3.textContent = data.quote3;
+            if (quote4) quote4.textContent = data.quote4;
+            if (quote5) quote5.textContent = data.quote5;
+            if (quote6) quote6.textContent = data.quote6;
+            if (quote7) quote7.textContent = data.quote7;
+
             // Actualizar contenido del Botón para visitar la otra web
             if (visitOtherWebBtn) {
                 visitOtherWebBtn.querySelector('span').textContent = data.visitOtherWebBtn;
@@ -1378,7 +1591,7 @@
             });
         }
 
-        // Animación de gravedad física de letras
+        // Animación de caída de letras
         function startSequence(welcomeString, projectString) {
             welcomeContainer.innerHTML = '';
             projectContainer.classList.remove('active');
@@ -1467,9 +1680,9 @@
 
             detail.classList.add('hidden');
             abogada.classList.add('hidden');
-            detailInternacionalista.classList.add('hidden');
-            studiesChoices.classList.remove('hidden');
-            studiesChoices.classList.add('flex');
+            agronoma.classList.add('hidden');
+            choices.classList.remove('hidden');
+            choices.classList.add('flex');
             section.style.backgroundColor = '#0f172a';
             earthLayer.style.opacity = '0';
         }
@@ -1609,6 +1822,7 @@
             }, 100);
         }
 
+        // Detiene las barras de ecualización
         function stopEqualizer() {
             if (eqInterval) clearInterval(eqInterval);
             for (let i = 1; i <= 6; i++) {
@@ -1683,6 +1897,117 @@
             });
         }
 
+        // --- NUEVA LÓGICA DE DIAPOSITIVAS SECUENCIALES (SLIDESHOW) ---
+        let currentSlideIndex = 0;
+        let isAutoPlayActive = true;
+        let slideTimer = null;
+        const totalSlides = 8; // Ahora tenemos exactamente 8 diapositivas individuales
+
+        // Inicializa y renderiza los puntos indicadores de posición
+        function setupSlideIndicators() {
+            const container = document.getElementById('slide-indicators');
+            if (!container) return;
+            container.innerHTML = '';
+            
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.onclick = () => jumpToSlide(i);
+                dot.className = `w-3 h-3 rounded-full border border-slate-900/40 transition-all duration-300 ${
+                    i === currentSlideIndex 
+                    ? 'bg-emerald-600 scale-125 px-3' 
+                    : 'bg-white hover:bg-emerald-100'
+                }`;
+                dot.setAttribute('aria-label', `Reflexión ${i + 1}`);
+                container.appendChild(dot);
+            }
+        }
+
+        // Muestra de manera secuencial la diapositiva en el índice actual
+        function updateSlideDisplay() {
+            const slides = document.querySelectorAll('.reflection-slide');
+            if (slides.length === 0) return;
+
+            slides.forEach((slide, idx) => {
+                if (idx === currentSlideIndex) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100', 'pointer-events-auto');
+                } else {
+                    slide.classList.remove('opacity-100', 'pointer-events-auto');
+                    slide.classList.add('opacity-0', 'pointer-events-none');
+                }
+            });
+
+            // Actualizar el estilo activo en las bolitas
+            const indicators = document.getElementById('slide-indicators').children;
+            if (indicators.length > 0) {
+                Array.from(indicators).forEach((dot, idx) => {
+                    if (idx === currentSlideIndex) {
+                        dot.className = 'w-3 h-3 rounded-full border border-slate-900/40 transition-all duration-300 bg-emerald-600 scale-125 px-3';
+                    } else {
+                        dot.className = 'w-3 h-3 rounded-full border border-slate-900/40 transition-all duration-300 bg-white hover:bg-emerald-100';
+                    }
+                });
+            }
+        }
+
+        // Avanzar a la siguiente reflexión
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+            updateSlideDisplay();
+            resetSlideInterval();
+        }
+
+        // Retroceder a la reflexión anterior
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+            updateSlideDisplay();
+            resetSlideInterval();
+        }
+
+        // Saltar directamente a una diapositiva desde una bolita
+        function jumpToSlide(index) {
+            currentSlideIndex = index;
+            updateSlideDisplay();
+            resetSlideInterval();
+        }
+
+        // Inicia el temporizador de auto-reproducción secuencial cada 8 segundos
+        function startSlideShowInterval() {
+            if (slideTimer) clearInterval(slideTimer);
+            if (isAutoPlayActive) {
+                slideTimer = setInterval(() => {
+                    nextSlide();
+                }, 8000); // Se pasará sola automáticamente cada 8 segundos
+            }
+        }
+
+        // Resetea el temporizador cuando el usuario hace clic o toque manual
+        function resetSlideInterval() {
+            if (isAutoPlayActive) {
+                startSlideShowInterval();
+            }
+        }
+
+        // Pausar o reanudar el juego automático (Auto-play)
+        function toggleAutoPlay() {
+            isAutoPlayActive = !isAutoPlayActive;
+            const btnText = document.getElementById('autoplay-text');
+            const btnIcon = document.getElementById('autoplay-icon');
+            
+            if (isAutoPlayActive) {
+                btnText.textContent = 'Auto';
+                btnIcon.className = 'fa-solid fa-pause';
+                startSlideShowInterval();
+            } else {
+                btnText.textContent = 'Pausa';
+                btnIcon.className = 'fa-solid fa-play';
+                if (slideTimer) {
+                    clearInterval(slideTimer);
+                    slideTimer = null;
+                }
+            }
+        }
+
         // Inicialización al cargar la ventana
         window.onload = () => {
             setupStars();
@@ -1690,6 +2015,8 @@
             setupEarthEmojis();
             startLemonRain();
             setupAudioEvents();
+            setupSlideIndicators();
+            startSlideShowInterval();
         };
     </script>
 </body>
